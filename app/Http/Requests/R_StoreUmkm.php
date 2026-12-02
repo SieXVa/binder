@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class R_StoreUmkm extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     */
+    public function rules(): array
+    {
+        return [
+            'umkm_name' => ['required', 'string', 'max:255'],
+            'category' => ['required', 'string', 'in:Makanan,Jasa,Fashion,Teknologi,Retail,Kesehatan,Pendidikan,Lainnya'],
+            'location' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string'],
+            'contact_info' => ['required', 'string', 'max:255'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'umkm_name.required' => 'Nama UMKM wajib diisi.',
+            'category.required' => 'Kategori wajib dipilih.',
+            'location.required' => 'Lokasi wajib diisi.',
+            'description.required' => 'Deskripsi wajib diisi.',
+            'contact_info.required' => 'Kontak wajib diisi.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.max' => 'Ukuran gambar maksimal 2MB.',
+        ];
+    }
+}
