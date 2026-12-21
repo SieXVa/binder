@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\M_BillboardCategory;
 use App\Models\M_UmkmProfile;
 use Illuminate\Http\Request;
 
@@ -9,7 +10,7 @@ class C_Billboard extends Controller
 {
     public function index()
     {
-        $categories = ['Makanan', 'Jasa', 'Fashion', 'Teknologi', 'Retail', 'Lainnya'];
+        $categories = M_BillboardCategory::orderBy('id')->pluck('name');
 
         $profiles = M_UmkmProfile::with('owner')
             ->where('status', 'active')

@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class R_UpdateUmkm extends FormRequest
 {
@@ -21,7 +22,7 @@ class R_UpdateUmkm extends FormRequest
     {
         return [
             'umkm_name' => ['required', 'string', 'max:255'],
-            'category' => ['required', 'string', 'in:Makanan,Jasa,Fashion,Teknologi,Retail,Kesehatan,Pendidikan,Lainnya'],
+            'category' => ['required', 'string', Rule::exists('billboard_categories', 'name')],
             'location' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'contact_info' => ['required', 'string', 'max:255'],
@@ -34,6 +35,7 @@ class R_UpdateUmkm extends FormRequest
         return [
             'umkm_name.required' => 'Nama UMKM wajib diisi.',
             'category.required' => 'Kategori wajib dipilih.',
+            'category.exists' => 'Kategori yang dipilih tidak tersedia.',
             'location.required' => 'Lokasi wajib diisi.',
             'description.required' => 'Deskripsi wajib diisi.',
             'contact_info.required' => 'Kontak wajib diisi.',

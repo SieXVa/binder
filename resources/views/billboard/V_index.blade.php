@@ -10,17 +10,17 @@
         </div>
     </section>
 
-    <section class="py-5">
+    <section class="py-4 py-md-5">
         <div class="container">
             @forelse ($categories as $category)
                 @if (isset($profiles[$category]) && $profiles[$category]->isNotEmpty())
-                    <div class="mb-5">
-                        <h4 class="section-title text-primary fw-bold mb-4">
+                    <div class="mb-4 mb-md-5">
+                        <h4 class="section-title text-primary fw-bold mb-3 mb-md-4">
                             <i class="bi bi-tag-fill me-2"></i>{{ $category }}
                         </h4>
-                        <div class="row g-4">
+                        <div class="row g-3 g-md-4">
                             @foreach ($profiles[$category] as $profile)
-                                <div class="col-md-6 col-lg-4">
+                                <div class="col-12 col-sm-6 col-lg-4">
                                     <div class="card h-100 border-0 shadow-sm umkm-card">
                                         @if ($profile->image_path)
                                             <img src="{{ asset('storage/' . $profile->image_path) }}" class="card-img-top" alt="{{ $profile->umkm_name }}">
@@ -30,7 +30,7 @@
                                             </div>
                                         @endif
                                         <div class="card-body p-3">
-                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
                                                 <h5 class="card-title fw-bold mb-0">{{ $profile->umkm_name }}</h5>
                                                 <span class="badge bg-primary-subtle text-primary">{{ $profile->category }}</span>
                                             </div>

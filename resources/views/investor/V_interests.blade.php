@@ -23,6 +23,7 @@
                                 <th>Pesan</th>
                                 <th>Status</th>
                                 <th>Tanggal</th>
+                                <th class="text-end">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -37,21 +38,26 @@
                                     <td>{{ $interest->umkm->contact_info ?? '-' }}</td>
                                     <td>{{ $interest->message ?? '-' }}</td>
                                     <td>
-                                        @php
-                                            $statusMap = [
-                                                'interested' => ['Menunggu', 'bg-warning text-dark'],
-                                                'connected' => ['Diterima', 'bg-success'],
-                                                'rejected' => ['Ditolak', 'bg-danger'],
-                                            ];
-                                            $status = $statusMap[$interest->status] ?? [ucfirst($interest->status), 'bg-secondary'];
-                                        @endphp
-                                        <span class="badge {{ $status[1] }}">{{ $status[0] }}</span>
+                                        <span class="badge {{ $interest->status_badge }}">{{ $interest->status_label }}</span>
                                     </td>
                                     <td>{{ $interest->created_at->format('d M Y') }}</td>
+                                    <td class="text-end">
+                                        @if ($interest->status === 'on_progress')
+                                            <a href="{{ route('investor.cooperation.form', $interest->id) }}" class="btn btn-primary btn-sm">
+                                                <i class="bi bi-pencil-square me-1"></i>Isi Formulir
+                                            </a>
+                                        @elseif ($interest->status === 'completed')
+                                            <a href="{{ route('investor.cooperation.document', $interest->id) }}" class="btn btn-success btn-sm">
+                                                <i class="bi bi-file-earmark-text me-1"></i>Lihat Dokumen
+                                            </a>
+                                        @else
+                                            <span class="text-muted small">-</span>
+                                        @endif
+                                    </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="text-center text-muted py-5">
+                                    <td colspan="7" class="text-center text-muted py-5">
                                         <i class="bi bi-inbox" style="font-size: 2.5rem;"></i>
                                         <p class="mt-2 mb-0">Belum ada ketertarikan. Telusuri <a href="{{ route('billboard.index') }}">Billboard</a> untuk memulai.</p>
                                     </td>

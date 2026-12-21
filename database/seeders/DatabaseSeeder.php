@@ -102,14 +102,14 @@ class DatabaseSeeder extends Seeder
             'investor_id' => $investor->id,
             'umkm_id' => $makanan->id,
             'message' => 'Saya tertarik dengan model bisnis roastery Anda. Mari diskusi soal pendanaan ekspansi.',
-            'status' => 'interested',
+            'status' => 'pending',
         ]);
 
         M_InvestorInterest::create([
             'investor_id' => $investor->id,
             'umkm_id' => $jasa->id,
             'message' => 'Studio desain Anda punya potensi besar untuk B2B. Saya ingin berdiskusi lebih lanjut.',
-            'status' => 'connected',
+            'status' => 'on_progress',
         ]);
     }
 }

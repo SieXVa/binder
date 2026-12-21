@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\R_StoreUmkm;
 use App\Http\Requests\R_UpdateUmkm;
+use App\Models\M_BillboardCategory;
 use App\Models\M_InvestorInterest;
 use App\Models\M_UmkmProfile;
 use Illuminate\Http\Request;
@@ -30,7 +31,7 @@ class C_Umkm extends Controller
 
     public function create()
     {
-        $categories = ['Makanan', 'Jasa', 'Fashion', 'Teknologi', 'Retail', 'Kesehatan', 'Pendidikan', 'Lainnya'];
+        $categories = M_BillboardCategory::orderBy('id')->pluck('name');
 
         return view('umkm.V_create', compact('categories'));
     }
@@ -53,7 +54,11 @@ class C_Umkm extends Controller
     public function edit($id)
     {
         $profile = M_UmkmProfile::where('user_id', Auth::id())->findOrFail($id);
-        $categories = ['Makanan', 'Jasa', 'Fashion', 'Teknologi', 'Retail', 'Kesehatan', 'Pendidikan', 'Lainnya'];
+        $categories = M_BillboardCategory::orderBy('id')->pluck('name');
+
+        if (!$categories->contains($profile->category)) {
+            $categories->push($profile->category);
+        }
 
         return view('umkm.V_edit', compact('profile', 'categories'));
     }
@@ -79,16 +84,24 @@ class C_Umkm extends Controller
     public function updateInterestStatus(Request $request, $id)
     {
         $validated = $request->validate([
-            'status' => 'required|in:interested,connected,rejected',
+            'status' => 'required|in:pending,on_progress,rejected',
         ]);
 
         $interest = M_InvestorInterest::whereHas('umkm', function ($query) {
             $query->where('user_id', Auth::id());
         })->findOrFail($id);
 
+        if ($interest->status !== 'pending') {
+            return back()->with('error', 'Status kerja sama ini sudah diproses dan tidak dapat diubah lagi.');
+        }
+
         $interest->update(['status' => $validated['status']]);
 
-        $label = $validated['status'] === 'connected' ? 'diterima' : ($validated['status'] === 'rejected' ? 'ditolak' : 'ditandai menunggu');
+        $label = match ($validated['status']) {
+            'on_progress' => 'diterima dan masuk tahap On Progress',
+            'rejected' => 'ditolak',
+            default => 'ditandai menunggu',
+        };
 
         return back()->with('success', "Ajuan kerja sama berhasil {$label}.");
     }

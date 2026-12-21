@@ -17,9 +17,10 @@
 
     @php
         $statusMap = [
-            'interested' => ['Menunggu', 'bg-warning text-dark'],
-            'connected' => ['Diterima', 'bg-success'],
-            'rejected' => ['Ditolak', 'bg-danger'],
+            'pending' => ['Pending', 'bg-warning text-dark'],
+            'on_progress' => ['On Progress', 'bg-info text-dark'],
+            'completed' => ['Completed', 'bg-success'],
+            'rejected' => ['Rejected', 'bg-danger'],
         ];
     @endphp
 
@@ -56,16 +57,22 @@
                                     <td><span class="badge {{ $status[1] }}">{{ $status[0] }}</span></td>
                                     <td>{{ $interest->created_at->format('d M Y') }}</td>
                                     <td class="text-end">
-                                        <form action="{{ route('umkm.interest.status', $interest->id) }}" method="POST" class="d-flex gap-1 justify-content-end">
-                                            @csrf
-                                            @method('PUT')
-                                            <select name="status" class="form-select form-select-sm" style="width: auto;">
-                                                <option value="interested" @selected($interest->status === 'interested')>Menunggu</option>
-                                                <option value="connected" @selected($interest->status === 'connected')>Terima</option>
-                                                <option value="rejected" @selected($interest->status === 'rejected')>Tolak</option>
-                                            </select>
-                                            <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
-                                        </form>
+                                        @if ($interest->status === 'pending')
+                                            <form action="{{ route('umkm.interest.status', $interest->id) }}" method="POST" class="d-flex gap-1 justify-content-end">
+                                                @csrf
+                                                @method('PUT')
+                                                <select name="status" class="form-select form-select-sm" style="width: auto;">
+                                                    <option value="pending" @selected($interest->status === 'pending')>Pending</option>
+                                                    <option value="on_progress">Terima (On Progress)</option>
+                                                    <option value="rejected">Tolak</option>
+                                                </select>
+                                                <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
+                                            </form>
+                                        @else
+                                            <small class="text-muted">
+                                                {{ $interest->status === 'on_progress' ? 'Menunggu investor melengkapi formulir' : 'Tahap kerja sama selesai diproses' }}
+                                            </small>
+                                        @endif
                                     </td>
                                 </tr>
                             @empty

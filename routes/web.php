@@ -35,13 +35,25 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:investor')->prefix('investor')->name('investor.')->group(function () {
         Route::post('/connect/{umkm_id}', [C_Investor::class, 'connect'])->name('connect');
         Route::get('/interests', [C_Investor::class, 'myInterests'])->name('interests');
+        Route::get('/cooperation/{id}/form', [C_Investor::class, 'showCooperationForm'])->name('cooperation.form');
+        Route::post('/cooperation/{id}/submit', [C_Investor::class, 'submitCooperation'])->name('cooperation.submit');
+        Route::get('/cooperation/{id}/document', [C_Investor::class, 'document'])->name('cooperation.document');
+        Route::get('/cooperation/{id}/document/pdf', [C_Investor::class, 'downloadPdf'])->name('cooperation.pdf');
     });
 
     // Modul Admin
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [C_Admin::class, 'dashboard'])->name('dashboard');
+        Route::get('/users/investor', [C_Admin::class, 'investorUsers'])->name('users.investor');
+        Route::get('/users/umkm', [C_Admin::class, 'umkmUsers'])->name('users.umkm');
+        Route::get('/billboards', [C_Admin::class, 'billboards'])->name('billboards');
+        Route::get('/categories', [C_Admin::class, 'categories'])->name('categories');
+        Route::post('/categories', [C_Admin::class, 'storeCategory'])->name('categories.store');
+        Route::delete('/categories/{id}', [C_Admin::class, 'deleteCategory'])->name('categories.delete');
+        Route::get('/cooperations', [C_Admin::class, 'cooperations'])->name('cooperations');
+        Route::get('/reports/investor', [C_Admin::class, 'reportInvestor'])->name('reports.investor');
+        Route::get('/reports/umkm', [C_Admin::class, 'reportUmkm'])->name('reports.umkm');
         Route::delete('/user/{id}', [C_Admin::class, 'deleteUser'])->name('user.delete');
         Route::delete('/umkm/{id}', [C_Admin::class, 'deleteUmkm'])->name('umkm.delete');
-        Route::put('/interests/{id}/status', [C_Admin::class, 'updateInterestStatus'])->name('interest.status');
     });
 });

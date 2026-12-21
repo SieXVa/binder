@@ -7,7 +7,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
+        html, body { max-width: 100%; overflow-x: hidden; }
         body { background-color: #f4f8ff; }
+        img { max-width: 100%; }
         .hero-gradient {
             background: linear-gradient(135deg, #0d6efd 0%, #0043a8 100%);
         }
@@ -16,7 +18,19 @@
             padding-left: .75rem;
         }
         .umkm-card img.card-img-top { height: 180px; object-fit: cover; }
+        .umkm-card .card-title { overflow-wrap: anywhere; }
         .brand-badge { font-size: .65rem; letter-spacing: .5px; }
+        .landing-icon { font-size: clamp(6rem, 22vw, 12rem); opacity: .9; line-height: 1; }
+        @media (max-width: 767.98px) {
+            .hero-gradient .display-3 { font-size: 2.5rem; }
+            .hero-gradient .fs-3 { font-size: 1.15rem !important; }
+            .hero-gradient .lead { font-size: 1rem; }
+            .section-title { font-size: 1.2rem; }
+        }
+        @media (max-width: 400px) {
+            .navbar-brand { font-size: .95rem; }
+            .brand-badge { font-size: .55rem; }
+        }
     </style>
     @stack('styles')
 </head>
@@ -92,5 +106,6 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @stack('scripts')
 </body>
 </html>
