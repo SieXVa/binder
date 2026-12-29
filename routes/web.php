@@ -22,8 +22,9 @@ Route::post('/logout', [C_Auth::class, 'logout'])->middleware('auth')->name('log
 Route::middleware('auth')->group(function () {
     // Modul UMKM
     Route::middleware('role:umkm')->group(function () {
-        Route::get('/umkm/dasbor', [C_Umkm::class, 'dashboard'])->name('umkm.dasbor');
+        Route::get('/umkm/dasboard', [C_Umkm::class, 'dashboard'])->name('umkm.dasbor');
         Route::put('/umkm/ketertarikan/{id}/status', [C_Umkm::class, 'updateInterestStatus'])->name('umkm.ketertarikan.status');
+        Route::delete('/umkm/{id}', [C_Umkm::class, 'destroy'])->name('umkm.destroy');
         Route::resource('umkm', C_Umkm::class)->only(['create', 'store', 'edit', 'update']);
     });
 

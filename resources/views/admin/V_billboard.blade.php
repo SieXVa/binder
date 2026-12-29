@@ -28,18 +28,20 @@
                 <tbody>
                     @forelse ($billboards as $billboard)
                         @php
-                            $statusClass = match ($billboard->status) {
-                                'active' => 'success',
-                                'pending' => 'pending',
-                                default => 'failed',
-                            };
+                            $billboardStatusMap = [
+                                'active' => ['Aktif', 'success'],
+                                'pending' => ['Pending', 'pending'],
+                                'inactive' => ['Nonaktif', 'failed'],
+                                'rejected' => ['Ditolak', 'failed'],
+                            ];
+                            $billboardStatus = $billboardStatusMap[$billboard->status] ?? [ucfirst($billboard->status), 'failed'];
                         @endphp
                         <tr>
                             <td class="table-product-name">{{ $billboard->umkm_name }}</td>
                             <td><span class="binder-chip">{{ $billboard->category }}</span></td>
                             <td>{{ $billboard->location }}</td>
                             <td>{{ $billboard->owner->name ?? '-' }}</td>
-                            <td><span class="badge-table {{ $statusClass }}">{{ ucfirst($billboard->status) }}</span></td>
+                            <td><span class="badge-table {{ $billboardStatus[1] }}">{{ $billboardStatus[0] }}</span></td>
                             <td>{{ $billboard->interests_count }}</td>
                             <td class="no-print">
                                 <div class="d-flex justify-content-center gap-1">

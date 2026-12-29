@@ -31,6 +31,19 @@
         .signature-image { max-height: 120px; max-width: 240px; object-fit: contain; }
         .document-footer { margin-top: 28px; font-size: 14px; color: #555; }
 
+        @media (max-width: 768px) {
+            .toolbar { padding: 0 12px; }
+            .document-paper {
+                margin: 16px 12px 28px;
+                padding: 28px 20px;
+                font-size: 14px;
+                line-height: 1.6;
+                border-radius: var(--radius-lg);
+            }
+            .doc-label { width: 110px; }
+            .doc-separator { width: 12px; }
+        }
+
         @media print {
             @page { size: A4; margin: 18mm; }
             body { background: #fff !important; }

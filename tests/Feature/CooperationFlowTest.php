@@ -132,6 +132,57 @@ class CooperationFlowTest extends TestCase
         $this->assertDatabaseMissing('kategori', ['id' => $category->id]);
     }
 
+    public function test_umkm_can_deactivate_and_delete_billboard_and_admin_sees_status(): void
+    {
+        $owner = M_User::create([
+            'name' => 'UMKM Pemilik',
+            'email' => 'umkm-pemilik-' . uniqid() . '@example.test',
+            'password' => Hash::make('password'),
+            'role' => 'umkm',
+        ]);
+
+        $admin = M_User::create([
+            'name' => 'Admin Billboard',
+            'email' => 'admin-billboard-' . uniqid() . '@example.test',
+            'password' => Hash::make('password'),
+            'role' => 'admin',
+        ]);
+
+        $profile = M_ProfilUmkm::create([
+            'user_id' => $owner->id,
+            'umkm_name' => 'UMKM Nonaktif',
+            'category' => 'Makanan',
+            'location' => 'Bandung',
+            'description' => 'Deskripsi',
+            'contact_info' => '08123456789',
+            'status' => 'active',
+        ]);
+
+        $this->actingAs($owner)
+            ->put(route('umkm.update', $profile->id), [
+                'umkm_name' => $profile->umkm_name,
+                'category' => $profile->category,
+                'location' => $profile->location,
+                'description' => $profile->description,
+                'contact_info' => $profile->contact_info,
+                'status' => 'inactive',
+            ])
+            ->assertRedirect(route('umkm.dasbor'));
+
+        $this->assertSame('inactive', $profile->fresh()->status);
+
+        $this->actingAs($admin)
+            ->get(route('admin.billboard'))
+            ->assertOk()
+            ->assertSee('Nonaktif');
+
+        $this->actingAs($owner)
+            ->delete(route('umkm.destroy', $profile->id))
+            ->assertRedirect(route('umkm.dasbor'));
+
+        $this->assertDatabaseMissing('profil_umkm', ['id' => $profile->id]);
+    }
+
     public function test_form_is_not_accessible_when_status_is_pending(): void
     {
         $investor = M_User::create([

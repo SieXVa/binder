@@ -26,6 +26,7 @@ class R_UpdateUmkm extends FormRequest
             'location' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'contact_info' => ['required', 'string', 'max:255'],
+            'status' => ['required', 'in:active,inactive'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
@@ -39,6 +40,8 @@ class R_UpdateUmkm extends FormRequest
             'location.required' => 'Lokasi wajib diisi.',
             'description.required' => 'Deskripsi wajib diisi.',
             'contact_info.required' => 'Kontak wajib diisi.',
+            'status.required' => 'Status billboard wajib dipilih.',
+            'status.in' => 'Status billboard tidak valid.',
             'image.image' => 'File harus berupa gambar.',
             'image.max' => 'Ukuran gambar maksimal 2MB.',
         ];

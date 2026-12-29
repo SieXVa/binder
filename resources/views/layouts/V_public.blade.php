@@ -9,7 +9,7 @@
     @include('layouts._head')
 </head>
 
-<body>
+<body class="public-body">
 
     <header class="public-navbar">
         <div class="container d-flex align-items-center justify-content-between gap-3 flex-wrap">

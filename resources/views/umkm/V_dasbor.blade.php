@@ -109,25 +109,34 @@
                 <tbody>
                     @forelse ($profiles as $profile)
                         @php
-                            $statusClass = match ($profile->status) {
-                                'active' => 'success',
-                                'pending' => 'pending',
-                                default => 'failed',
-                            };
+                            $profileStatusMap = [
+                                'active' => ['Aktif', 'success'],
+                                'pending' => ['Pending', 'pending'],
+                                'inactive' => ['Nonaktif', 'failed'],
+                                'rejected' => ['Ditolak', 'failed'],
+                            ];
+                            $profileStatus = $profileStatusMap[$profile->status] ?? [ucfirst($profile->status), 'failed'];
                         @endphp
                         <tr>
                             <td class="table-product-name">{{ $profile->umkm_name }}</td>
                             <td><span class="binder-chip">{{ $profile->category }}</span></td>
                             <td>{{ $profile->location }}</td>
-                            <td><span class="badge-table {{ $statusClass }}">{{ ucfirst($profile->status) }}</span></td>
+                            <td><span class="badge-table {{ $profileStatus[1] }}">{{ $profileStatus[0] }}</span></td>
                             <td>
-                                <div class="d-flex justify-content-center gap-1">
+                                <div class="d-flex justify-content-center gap-1 align-items-center">
                                     <a href="{{ route('billboard.show', $profile->id) }}" class="table-btn-action" title="Lihat">
                                         <i class="bi bi-eye"></i>
                                     </a>
                                     <a href="{{ route('umkm.edit', $profile->id) }}" class="table-btn-action" title="Edit">
                                         <i class="bi bi-pencil"></i>
                                     </a>
+                                    <form action="{{ route('umkm.destroy', $profile->id) }}" method="POST" class="d-inline" data-confirm="Hapus billboard ini? Tindakan ini tidak dapat dibatalkan.">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="table-btn-action delete" title="Hapus">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
                                 </div>
                             </td>
                         </tr>

@@ -74,6 +74,17 @@
                             @enderror
                         </div>
                     </div>
+                    <div class="mb-4">
+                        <label for="status" class="form-label-custom">Status Billboard</label>
+                        <select class="form-select-custom @error('status') is-invalid-custom @enderror" id="status" name="status" required>
+                            <option value="active" @selected(old('status', $profile->status === 'active' ? 'active' : 'inactive') === 'active')>Aktif</option>
+                            <option value="inactive" @selected(old('status', $profile->status === 'active' ? 'active' : 'inactive') === 'inactive')>Nonaktif</option>
+                        </select>
+                        <small class="text-muted-green d-block mt-1">Billboard nonaktif tidak akan tampil di halaman publik.</small>
+                        @error('status')
+                            <div class="form-feedback-custom invalid-custom"><i class="bi bi-exclamation-circle-fill"></i> {{ $message }}</div>
+                        @enderror
+                    </div>
                     <div class="d-flex gap-2 flex-wrap">
                         <button type="submit" class="btn-custom btn-custom-primary">
                             <i class="bi bi-check-lg"></i> Perbarui

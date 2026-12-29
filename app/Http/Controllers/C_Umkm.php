@@ -67,7 +67,7 @@ class C_Umkm extends Controller
     {
         $profile = M_ProfilUmkm::where('user_id', Auth::id())->findOrFail($id);
 
-        $data = $request->only(['umkm_name', 'category', 'location', 'description', 'contact_info']);
+        $data = $request->only(['umkm_name', 'category', 'location', 'description', 'contact_info', 'status']);
 
         if ($request->hasFile('image')) {
             if ($profile->image_path && Storage::disk('public')->exists($profile->image_path)) {
@@ -79,6 +79,19 @@ class C_Umkm extends Controller
         $profile->update($data);
 
         return redirect()->route('umkm.dasbor')->with('success', 'Billboard berhasil diperbarui.');
+    }
+
+    public function destroy($id)
+    {
+        $profile = M_ProfilUmkm::where('user_id', Auth::id())->findOrFail($id);
+
+        if ($profile->image_path && Storage::disk('public')->exists($profile->image_path)) {
+            Storage::disk('public')->delete($profile->image_path);
+        }
+
+        $profile->delete();
+
+        return redirect()->route('umkm.dasbor')->with('success', 'Billboard berhasil dihapus.');
     }
 
     public function updateInterestStatus(Request $request, $id)

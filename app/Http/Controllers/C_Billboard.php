@@ -24,6 +24,15 @@ class C_Billboard extends Controller
     {
         $profile = M_ProfilUmkm::with('owner')->findOrFail($id);
 
+        if ($profile->status !== 'active') {
+            $user = auth()->user();
+            $canView = $user && ($user->role === 'admin' || $user->id === $profile->user_id);
+
+            if (!$canView) {
+                abort(404);
+            }
+        }
+
         return view('billboard.V_detail', compact('profile'));
     }
 }

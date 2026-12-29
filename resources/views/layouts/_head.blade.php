@@ -93,9 +93,14 @@
         color: var(--brand-lime);
         background-color: rgba(255, 255, 255, .06);
     }
+    body.public-body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
     .public-main {
         padding: 2rem 0 2.5rem;
-        min-height: calc(100vh - 210px);
+        flex: 1 0 auto;
     }
     .public-footer { padding-bottom: 1.5rem; }
     .navbar-custom { grid-template-columns: 1fr auto !important; }
@@ -158,6 +163,14 @@
     @media (max-width: 991.98px) {
         .page-title { font-size: 1.4rem; }
         .binder-hero { padding: 1.75rem; }
+    }
+    @media (max-width: 575.98px) {
+        .public-navbar { padding: .75rem 0; }
+        .public-navbar .container { gap: .5rem .75rem !important; }
+        .public-brand { font-size: 1.1rem; }
+        .public-nav-link { padding: .3rem .45rem; }
+        .public-main { padding: 1.25rem 0 2rem; }
+        .binder-hero { padding: 1.35rem; }
     }
     @media print {
         .sidebar-wrapper, .navbar-custom, .footer-custom, .no-print, .sidebar-overlay { display: none !important; }

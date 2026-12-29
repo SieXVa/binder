@@ -341,50 +341,56 @@ a:hover {
     opacity: 0.8;
 }
 
-/* Minimized Sidebar Adjustments */
-body.sidebar-minimized {
-    --sidebar-width: 80px;
-}
+/* Minimized Sidebar Adjustments (desktop only) */
+@media (min-width: 1200px) {
+    .sidebar-overlay {
+        display: none !important;
+    }
 
-body.sidebar-minimized .sidebar-wrapper {
-    padding: 2rem 0.75rem;
-    align-items: center;
-}
+    body.sidebar-minimized {
+        --sidebar-width: 80px;
+    }
 
-body.sidebar-minimized .sidebar-brand span,
-body.sidebar-minimized .sidebar-menu-title,
-body.sidebar-minimized .sidebar-menu-link span,
-body.sidebar-minimized .sidebar-menu-badge,
-body.sidebar-minimized .dropdown-caret,
-body.sidebar-minimized .sidebar-submenu,
-body.sidebar-minimized .sidebar-profile-info {
-    display: none !important;
-}
+    body.sidebar-minimized .sidebar-wrapper {
+        padding: 2rem 0.75rem;
+        align-items: center;
+    }
 
-body.sidebar-minimized .sidebar-brand {
-    padding-left: 0;
-    justify-content: center;
-    width: 100%;
-}
+    body.sidebar-minimized .sidebar-brand span,
+    body.sidebar-minimized .sidebar-menu-title,
+    body.sidebar-minimized .sidebar-menu-link span,
+    body.sidebar-minimized .sidebar-menu-badge,
+    body.sidebar-minimized .dropdown-caret,
+    body.sidebar-minimized .sidebar-submenu,
+    body.sidebar-minimized .sidebar-profile-info {
+        display: none !important;
+    }
 
-body.sidebar-minimized .sidebar-menu-link {
-    justify-content: center;
-    padding: 0.75rem;
-}
+    body.sidebar-minimized .sidebar-brand {
+        padding-left: 0;
+        justify-content: center;
+        width: 100%;
+    }
 
-body.sidebar-minimized .sidebar-menu-link.active::before {
-    left: -0.75rem;
-}
+    body.sidebar-minimized .sidebar-menu-link {
+        justify-content: center;
+        padding: 0.75rem;
+    }
 
-body.sidebar-minimized .sidebar-menu-link i {
-    font-size: 1.35rem;
-}
+    body.sidebar-minimized .sidebar-menu-link.active::before {
+        left: -0.75rem;
+    }
 
-body.sidebar-minimized .sidebar-profile {
-    padding: 0.5rem;
-    justify-content: center;
-    border: none;
-    background-color: transparent;
+    body.sidebar-minimized .sidebar-menu-link i {
+        font-size: 1.35rem;
+    }
+
+    body.sidebar-minimized .sidebar-profile {
+        padding: 0.5rem;
+        justify-content: center;
+        border: none;
+        background-color: transparent;
+    }
 }
 
 /* ---------------------------------------------------------------------
@@ -578,6 +584,7 @@ body.sidebar-minimized .sidebar-profile {
     align-items: center;
     justify-content: flex-end;
     gap: 0.75rem;
+    margin-left: auto;
 }
 
 .navbar-action-btn {
@@ -1279,8 +1286,10 @@ body.sidebar-minimized .sidebar-profile {
 /* ---------------------------------------------------------------------
    12. Responsive Adjustments
 --------------------------------------------------------------------- */
-@media (max-width: 1200px) {
+@media (max-width: 1199.98px) {
     .sidebar-wrapper {
+        width: min(280px, 85vw);
+        padding: 1.5rem 1.25rem;
         transform: translateX(-100%);
     }
     
@@ -1292,6 +1301,7 @@ body.sidebar-minimized .sidebar-profile {
     .main-wrapper {
         margin-left: 0;
         padding: 1.5rem 1.5rem;
+        min-width: 0;
     }
     
     .sidebar-toggle-btn {
@@ -1307,6 +1317,8 @@ body.sidebar-minimized .sidebar-profile {
     
     .navbar-custom {
         display: flex !important;
+        align-items: center;
+        justify-content: space-between;
         margin-top: -1.5rem;
         margin-left: -1.5rem;
         margin-right: -1.5rem;
@@ -1326,6 +1338,27 @@ body.sidebar-minimized .sidebar-profile {
     .btn-date-picker {
         width: 100%;
         justify-content: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .main-wrapper {
+        padding: 1rem;
+    }
+
+    .navbar-custom {
+        margin-top: -1rem;
+        margin-left: -1rem;
+        margin-right: -1rem;
+        padding: 0.85rem 1rem;
+    }
+
+    .card:not(.binder-card-flush) {
+        padding: 1.15rem;
+    }
+
+    .binder-card-body {
+        padding: 1rem;
     }
 }
 
