@@ -18,28 +18,28 @@ class DatabaseSeeder extends Seeder
         // ===== Akun Dummy =====
         $admin = M_User::create([
             'name' => 'Admin Binder',
-            'email' => 'admin@binder.test',
+            'email' => 'admin@admin.com',
             'password' => Hash::make('password'),
             'role' => 'admin',
         ]);
 
         $investor = M_User::create([
             'name' => 'Budi Investor',
-            'email' => 'investor@binder.test',
+            'email' => 'investor@gmail.com',
             'password' => Hash::make('password'),
             'role' => 'investor',
         ]);
 
         $umkm1Owner = M_User::create([
             'name' => 'Siti Pemilik UMKM',
-            'email' => 'umkm@binder.test',
+            'email' => 'umkm@gmail.com',
             'password' => Hash::make('password'),
             'role' => 'umkm',
         ]);
 
         $umkm2Owner = M_User::create([
             'name' => 'Andi Pemilik UMKM',
-            'email' => 'umkm2@binder.test',
+            'email' => 'umkm2@gmail.com',
             'password' => Hash::make('password'),
             'role' => 'umkm',
         ]);
