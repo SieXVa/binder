@@ -1,83 +1,84 @@
-@extends('layouts.V_app')
+@extends('layouts.V_auth')
 
 @section('title', 'Register')
 
 @section('content')
-    <section class="py-5">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-md-6 col-lg-5">
-                    <div class="card border-0 shadow-sm rounded-4">
-                        <div class="card-body p-4 p-md-5">
-                            <div class="text-center mb-4">
-                                <div class="hero-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;">
-                                    <i class="bi bi-person-plus-fill fs-3"></i>
-                                </div>
-                                <h3 class="fw-bold text-primary">Register</h3>
-                                <p class="text-muted mb-0">Buat akun Binder baru</p>
-                            </div>
+    <h2 class="login-title">Register</h2>
+    <p class="login-subtitle">Buat akun Binder baru</p>
 
-                            <form action="{{ route('register') }}" method="POST" novalidate>
-                                @csrf
-                                <div class="mb-3">
-                                    <label class="form-label fw-semibold text-primary">Daftar sebagai</label>
-                                    <div class="row g-2">
-                                        <div class="col-6">
-                                            <div class="form-check bg-primary-subtle rounded-3 p-3 m-0 @if(old('role') === 'umkm') border border-primary @endif">
-                                                <input class="form-check-input" type="radio" name="role" id="roleUmkm" value="umkm" @checked(old('role') === 'umkm')>
-                                                <label class="form-check-label fw-semibold text-primary" for="roleUmkm">
-                                                    <i class="bi bi-shop me-1"></i>UMKM
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-6">
-                                            <div class="form-check bg-primary-subtle rounded-3 p-3 m-0 @if(old('role') === 'investor') border border-primary @endif">
-                                                <input class="form-check-input" type="radio" name="role" id="roleInvestor" value="investor" @checked(old('role') === 'investor')>
-                                                <label class="form-check-label fw-semibold text-primary" for="roleInvestor">
-                                                    <i class="bi bi-cash-coin me-1"></i>Investor
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    @error('role')
-                                        <div class="text-danger small mt-1">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                                <div class="mb-3">
-                                    <label for="name" class="form-label fw-semibold text-primary">Nama</label>
-                                    <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name') }}" required>
-                                    @error('name')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                                <div class="mb-3">
-                                    <label for="email" class="form-label fw-semibold text-primary">Email</label>
-                                    <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" required>
-                                    @error('email')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                                <div class="mb-3">
-                                    <label for="password" class="form-label fw-semibold text-primary">Password</label>
-                                    <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" required>
-                                    @error('password')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                                <div class="mb-4">
-                                    <label for="password_confirmation" class="form-label fw-semibold text-primary">Konfirmasi Password</label>
-                                    <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" required>
-                                </div>
-                                <button type="submit" class="btn btn-primary w-100 fw-bold py-2">Daftar Sekarang</button>
-                            </form>
+    <form action="{{ route('register') }}" method="POST" novalidate>
+        @csrf
+        <div class="login-form-group">
+            <label class="login-form-label">Daftar sebagai</label>
+            <div class="d-flex gap-2">
+                <label class="binder-role-option flex-fill">
+                    <input class="form-check-input-custom" type="radio" name="role" id="roleUmkm" value="umkm" @checked(old('role') === 'umkm')>
+                    <i class="bi bi-shop"></i> UMKM
+                </label>
+                <label class="binder-role-option flex-fill">
+                    <input class="form-check-input-custom" type="radio" name="role" id="roleInvestor" value="investor" @checked(old('role') === 'investor')>
+                    <i class="bi bi-cash-coin"></i> Investor
+                </label>
+            </div>
+            @error('role')
+                <div class="form-feedback-custom invalid-custom"><i class="bi bi-exclamation-circle-fill"></i> {{ $message }}</div>
+            @enderror
+        </div>
 
-                            <p class="text-center text-muted mt-4 mb-0">
-                                Sudah punya akun? <a href="{{ route('login') }}" class="text-primary fw-semibold">Login</a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
+        <div class="login-form-group">
+            <label for="name" class="login-form-label">Nama</label>
+            <div class="login-input-group">
+                <i class="bi bi-person input-icon"></i>
+                <input type="text" id="name" name="name" class="login-input @error('name') is-invalid @enderror"
+                    value="{{ old('name') }}" placeholder="Nama lengkap" required>
+            </div>
+            @error('name')
+                <div class="form-feedback-custom invalid-custom"><i class="bi bi-exclamation-circle-fill"></i> {{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="login-form-group">
+            <label for="email" class="login-form-label">Email Address</label>
+            <div class="login-input-group">
+                <i class="bi bi-envelope input-icon"></i>
+                <input type="email" id="email" name="email" class="login-input @error('email') is-invalid @enderror"
+                    value="{{ old('email') }}" placeholder="nama@email.com" required>
+            </div>
+            @error('email')
+                <div class="form-feedback-custom invalid-custom"><i class="bi bi-exclamation-circle-fill"></i> {{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="login-form-group">
+            <label for="password" class="login-form-label">Password</label>
+            <div class="login-input-group">
+                <i class="bi bi-shield-lock input-icon"></i>
+                <input type="password" id="password" name="password" class="login-input login-input-password @error('password') is-invalid @enderror"
+                    placeholder="••••••••" required>
+                <button type="button" class="password-toggle-btn" id="toggle-password" aria-label="Show password">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
+            @error('password')
+                <div class="form-feedback-custom invalid-custom"><i class="bi bi-exclamation-circle-fill"></i> {{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="login-form-group">
+            <label for="password_confirmation" class="login-form-label">Konfirmasi Password</label>
+            <div class="login-input-group">
+                <i class="bi bi-shield-check input-icon"></i>
+                <input type="password" id="password_confirmation" name="password_confirmation" class="login-input" placeholder="••••••••" required>
             </div>
         </div>
-    </section>
+
+        <button type="submit" class="btn-login">
+            <span>Daftar Sekarang</span>
+            <i class="bi bi-arrow-right"></i>
+        </button>
+    </form>
+
+    <p class="login-footer-text mt-4">
+        Sudah punya akun? <a href="{{ route('login') }}">Login</a>
+    </p>
 @endsection

@@ -10,11 +10,6 @@ use Illuminate\Http\Request;
 
 class C_Auth extends Controller
 {
-    public function showLanding()
-    {
-        return view('V_landing');
-    }
-
     public function showLogin()
     {
         return view('auth.V_login');
@@ -66,7 +61,7 @@ class C_Auth extends Controller
     private function redirectByRole()
     {
         return match (Auth::user()->role) {
-            'admin' => redirect()->route('admin.dashboard'),
+            'admin' => redirect()->route('admin.dasbor'),
             'umkm' => redirect()->route('billboard.index'),
             'investor' => redirect()->route('billboard.index'),
             default => redirect()->route('landing'),

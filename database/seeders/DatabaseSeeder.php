@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\M_InvestorInterest;
-use App\Models\M_UmkmProfile;
+use App\Models\M_KetertarikanInvestor;
+use App\Models\M_ProfilUmkm;
 use App\Models\M_User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -45,7 +45,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // ===== Contoh Billboard (Makanan) =====
-        $makanan = M_UmkmProfile::create([
+        $makanan = M_ProfilUmkm::create([
             'user_id' => $umkm1Owner->id,
             'umkm_name' => 'Kopi Rasa Nusantara',
             'category' => 'Makanan',
@@ -55,7 +55,7 @@ class DatabaseSeeder extends Seeder
             'status' => 'active',
         ]);
 
-        $makanan2 = M_UmkmProfile::create([
+        $makanan2 = M_ProfilUmkm::create([
             'user_id' => $umkm2Owner->id,
             'umkm_name' => 'Sambal Bu Rina',
             'category' => 'Makanan',
@@ -66,7 +66,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // ===== Contoh Billboard (Jasa) =====
-        $jasa = M_UmkmProfile::create([
+        $jasa = M_ProfilUmkm::create([
             'user_id' => $umkm1Owner->id,
             'umkm_name' => 'Dekorasi Digital Studio',
             'category' => 'Jasa',
@@ -76,7 +76,7 @@ class DatabaseSeeder extends Seeder
             'status' => 'active',
         ]);
 
-        $jasa2 = M_UmkmProfile::create([
+        $jasa2 = M_ProfilUmkm::create([
             'user_id' => $umkm2Owner->id,
             'umkm_name' => 'Laundry Kilat 24 Jam',
             'category' => 'Jasa',
@@ -87,7 +87,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // ===== Contoh Billboard (Fashion) =====
-        M_UmkmProfile::create([
+        M_ProfilUmkm::create([
             'user_id' => $umkm2Owner->id,
             'umkm_name' => 'Batik Anak Muda',
             'category' => 'Fashion',
@@ -98,14 +98,14 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // ===== Contoh Ketertarikan Investor =====
-        M_InvestorInterest::create([
+        M_KetertarikanInvestor::create([
             'investor_id' => $investor->id,
             'umkm_id' => $makanan->id,
             'message' => 'Saya tertarik dengan model bisnis roastery Anda. Mari diskusi soal pendanaan ekspansi.',
             'status' => 'pending',
         ]);
 
-        M_InvestorInterest::create([
+        M_KetertarikanInvestor::create([
             'investor_id' => $investor->id,
             'umkm_id' => $jasa->id,
             'message' => 'Studio desain Anda punya potensi besar untuk B2B. Saya ingin berdiskusi lebih lanjut.',

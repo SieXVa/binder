@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('billboard_categories', function (Blueprint $table) {
+        Schema::create('kategori', function (Blueprint $table) {
             $table->id();
             $table->string('name')->unique();
             $table->timestamps();
@@ -18,7 +18,7 @@ return new class extends Migration
         $now = now();
         $defaults = ['Makanan', 'Jasa', 'Fashion', 'Teknologi', 'Retail', 'Kesehatan', 'Pendidikan', 'Lainnya'];
 
-        DB::table('billboard_categories')->insert(
+        DB::table('kategori')->insert(
             collect($defaults)->map(fn ($name) => [
                 'name' => $name,
                 'created_at' => $now,
@@ -29,6 +29,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('billboard_categories');
+        Schema::dropIfExists('kategori');
     }
 };

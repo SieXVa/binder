@@ -29,13 +29,13 @@ class M_User extends Authenticatable
         'password' => 'hashed',
     ];
 
-    public function umkmProfiles()
+    public function profilUmkm()
     {
-        return $this->hasMany(M_UmkmProfile::class, 'user_id');
+        return $this->hasMany(M_ProfilUmkm::class, 'user_id');
     }
 
-    public function investorInterests()
+    public function ketertarikanInvestor()
     {
-        return $this->hasMany(M_InvestorInterest::class, 'investor_id');
+        return $this->hasMany(M_KetertarikanInvestor::class, 'investor_id');
     }
 }

@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\M_InvestorInterest;
-use App\Models\M_UmkmProfile;
+use App\Models\M_KetertarikanInvestor;
+use App\Models\M_ProfilUmkm;
 use App\Models\M_User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
@@ -33,7 +33,7 @@ class CooperationFlowTest extends TestCase
             'role' => 'umkm',
         ]);
 
-        $profile = M_UmkmProfile::create([
+        $profile = M_ProfilUmkm::create([
             'user_id' => $owner->id,
             'umkm_name' => 'UMKM Uji Coba',
             'category' => 'Makanan',
@@ -43,7 +43,7 @@ class CooperationFlowTest extends TestCase
             'status' => 'active',
         ]);
 
-        $interest = M_InvestorInterest::create([
+        $interest = M_KetertarikanInvestor::create([
             'investor_id' => $investor->id,
             'umkm_id' => $profile->id,
             'message' => 'Ajuan uji coba',
@@ -51,13 +51,13 @@ class CooperationFlowTest extends TestCase
         ]);
 
         $this->actingAs($investor)
-            ->get(route('investor.cooperation.form', $interest->id))
+            ->get(route('investor.kerja-sama.formulir', $interest->id))
             ->assertOk()
             ->assertSee('Formulir Detail Kerja Sama');
 
         $signature = UploadedFile::fake()->image('ttd.png', 200, 100);
 
-        $response = $this->actingAs($investor)->post(route('investor.cooperation.submit', $interest->id), [
+        $response = $this->actingAs($investor)->post(route('investor.kerja-sama.kirim', $interest->id), [
             'start_date' => '2026-01-01',
             'end_date' => '2026-12-31',
             'cooperation_type' => 'pemberian_dana',
@@ -65,7 +65,7 @@ class CooperationFlowTest extends TestCase
             'signature' => $signature,
         ]);
 
-        $response->assertRedirect(route('investor.cooperation.document', $interest->id));
+        $response->assertRedirect(route('investor.kerja-sama.dokumen', $interest->id));
 
         $interest->refresh();
         $this->assertSame('completed', $interest->status);
@@ -74,13 +74,13 @@ class CooperationFlowTest extends TestCase
         Storage::disk('public')->assertExists($interest->signature_path);
 
         $this->actingAs($investor)
-            ->get(route('investor.cooperation.document', $interest->id))
+            ->get(route('investor.kerja-sama.dokumen', $interest->id))
             ->assertOk()
             ->assertSee('SURAT PERJANJIAN KERJA SAMA')
             ->assertSee('Rp 5.000.000,00')
             ->assertSee('UMKM Uji Coba');
 
-        $pdfResponse = $this->actingAs($investor)->get(route('investor.cooperation.pdf', $interest->id));
+        $pdfResponse = $this->actingAs($investor)->get(route('investor.kerja-sama.pdf', $interest->id));
         $pdfResponse->assertOk();
         $this->assertStringContainsString('application/pdf', $pdfResponse->headers->get('content-type'));
     }
@@ -94,13 +94,13 @@ class CooperationFlowTest extends TestCase
             'role' => 'admin',
         ]);
 
-        $this->actingAs($admin)->get(route('admin.dashboard'))->assertOk();
-        $this->actingAs($admin)->get(route('admin.users.investor'))->assertOk()->assertSee('Pengguna Investor');
-        $this->actingAs($admin)->get(route('admin.users.umkm'))->assertOk()->assertSee('Pengguna UMKM');
-        $this->actingAs($admin)->get(route('admin.billboards'))->assertOk()->assertSee('Kelola Billboard');
-        $this->actingAs($admin)->get(route('admin.cooperations'))->assertOk()->assertSee('Admin hanya dapat melihat')->assertSee('Print Laporan');
-        $this->actingAs($admin)->get(route('admin.reports.investor'))->assertOk()->assertSee('Laporan Investor')->assertSee('Print Laporan');
-        $this->actingAs($admin)->get(route('admin.reports.umkm'))->assertOk()->assertSee('Laporan UMKM')->assertSee('Print Laporan');
+        $this->actingAs($admin)->get(route('admin.dasbor'))->assertOk();
+        $this->actingAs($admin)->get(route('admin.pengguna.investor'))->assertOk()->assertSee('Pengguna Investor');
+        $this->actingAs($admin)->get(route('admin.pengguna.umkm'))->assertOk()->assertSee('Pengguna UMKM');
+        $this->actingAs($admin)->get(route('admin.billboard'))->assertOk()->assertSee('Kelola Billboard');
+        $this->actingAs($admin)->get(route('admin.kerja-sama'))->assertOk()->assertSee('Admin hanya dapat melihat')->assertSee('Print Laporan');
+        $this->actingAs($admin)->get(route('admin.laporan.investor'))->assertOk()->assertSee('Laporan Investor')->assertSee('Print Laporan');
+        $this->actingAs($admin)->get(route('admin.laporan.umkm'))->assertOk()->assertSee('Laporan UMKM')->assertSee('Print Laporan');
     }
 
     public function test_admin_can_add_and_delete_billboard_category(): void
@@ -115,21 +115,21 @@ class CooperationFlowTest extends TestCase
         $categoryName = 'Kategori Uji ' . uniqid();
 
         $this->actingAs($admin)
-            ->post(route('admin.categories.store'), ['name' => $categoryName])
+            ->post(route('admin.kategori.store'), ['name' => $categoryName])
             ->assertRedirect();
 
-        $category = \App\Models\M_BillboardCategory::where('name', $categoryName)->firstOrFail();
+        $category = \App\Models\M_Kategori::where('name', $categoryName)->firstOrFail();
 
         $this->actingAs($admin)
-            ->get(route('admin.categories'))
+            ->get(route('admin.kategori'))
             ->assertOk()
             ->assertSee($categoryName);
 
         $this->actingAs($admin)
-            ->delete(route('admin.categories.delete', $category->id))
+            ->delete(route('admin.kategori.delete', $category->id))
             ->assertRedirect();
 
-        $this->assertDatabaseMissing('billboard_categories', ['id' => $category->id]);
+        $this->assertDatabaseMissing('kategori', ['id' => $category->id]);
     }
 
     public function test_form_is_not_accessible_when_status_is_pending(): void
@@ -148,7 +148,7 @@ class CooperationFlowTest extends TestCase
             'role' => 'umkm',
         ]);
 
-        $profile = M_UmkmProfile::create([
+        $profile = M_ProfilUmkm::create([
             'user_id' => $owner->id,
             'umkm_name' => 'UMKM Pending',
             'category' => 'Jasa',
@@ -158,7 +158,7 @@ class CooperationFlowTest extends TestCase
             'status' => 'active',
         ]);
 
-        $interest = M_InvestorInterest::create([
+        $interest = M_KetertarikanInvestor::create([
             'investor_id' => $investor->id,
             'umkm_id' => $profile->id,
             'message' => 'Ajuan pending',
@@ -166,7 +166,7 @@ class CooperationFlowTest extends TestCase
         ]);
 
         $this->actingAs($investor)
-            ->get(route('investor.cooperation.form', $interest->id))
-            ->assertRedirect(route('investor.interests'));
+            ->get(route('investor.kerja-sama.formulir', $interest->id))
+            ->assertRedirect(route('investor.ketertarikan'));
     }
 }

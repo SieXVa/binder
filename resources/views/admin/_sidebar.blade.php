@@ -1,106 +1,126 @@
 @php
-    $userOpen = request()->routeIs('admin.users.*') || request()->routeIs('admin.reports.*');
-    $laporanOpen = request()->routeIs('admin.reports.*');
-    $billboardOpen = request()->routeIs('admin.billboards') || request()->routeIs('admin.categories*');
+    $userOpen = request()->routeIs('admin.pengguna.*');
+    $laporanOpen = request()->routeIs('admin.laporan.*');
+    $billboardOpen = request()->routeIs('admin.billboard') || request()->routeIs('admin.kategori*');
+    $admin = auth()->user();
 @endphp
 
-<div class="sidebar-brand">
-    <a href="{{ route('admin.dashboard') }}" class="text-decoration-none d-flex align-items-center gap-2">
-        <span class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-3" style="width: 38px; height: 38px;">
-            <i class="bi bi-bookmark-heart-fill"></i>
-        </span>
-        <span>
-            <span class="fw-bold text-primary d-block lh-1">Binder</span>
-            <small class="text-muted" style="font-size: .68rem; letter-spacing: .5px;">PANEL ADMIN</small>
-        </span>
-    </a>
+<a href="{{ route('admin.dasbor') }}" class="sidebar-brand">
+    <i class="bi bi-asterisk"></i>
+    <span>Binder Admin</span>
+</a>
+
+<div class="flex-grow-1 overflow-y-auto">
+    <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Menu</div>
+        <ul class="sidebar-menu-list">
+            <li class="sidebar-menu-item">
+                <a href="{{ route('admin.dasbor') }}" class="sidebar-menu-link {{ request()->routeIs('admin.dasbor') ? 'active' : '' }}" title="Dashboard">
+                    <i class="bi bi-grid-fill"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="sidebar-menu-item">
+                <a href="{{ route('admin.kerja-sama') }}" class="sidebar-menu-link {{ request()->routeIs('admin.kerja-sama') ? 'active' : '' }}" title="Kerja Sama">
+                    <i class="bi bi-handshake-fill"></i>
+                    <span>Kerja Sama</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Laporan</div>
+        <ul class="sidebar-menu-list">
+            <li class="sidebar-menu-item">
+                <a href="#laporanMenu" data-bs-toggle="collapse" role="button"
+                    aria-expanded="{{ $laporanOpen ? 'true' : 'false' }}" aria-controls="laporanMenu"
+                    class="sidebar-menu-link {{ $laporanOpen ? 'active' : '' }}">
+                    <i class="bi bi-file-earmark-bar-graph-fill"></i>
+                    <span>Laporan</span>
+                    <i class="bi bi-chevron-down dropdown-caret"></i>
+                </a>
+                <div class="collapse {{ $laporanOpen ? 'show' : '' }}" id="laporanMenu">
+                    <ul class="sidebar-submenu">
+                        <li>
+                            <a href="{{ route('admin.laporan.investor') }}" class="sidebar-submenu-link {{ request()->routeIs('admin.laporan.investor') ? 'active' : '' }}">
+                                Laporan Investor
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.laporan.umkm') }}" class="sidebar-submenu-link {{ request()->routeIs('admin.laporan.umkm') ? 'active' : '' }}">
+                                Laporan UMKM
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Pengguna</div>
+        <ul class="sidebar-menu-list">
+            <li class="sidebar-menu-item">
+                <a href="#userMenu" data-bs-toggle="collapse" role="button"
+                    aria-expanded="{{ $userOpen ? 'true' : 'false' }}" aria-controls="userMenu"
+                    class="sidebar-menu-link {{ $userOpen ? 'active' : '' }}">
+                    <i class="bi bi-people-fill"></i>
+                    <span>User</span>
+                    <i class="bi bi-chevron-down dropdown-caret"></i>
+                </a>
+                <div class="collapse {{ $userOpen ? 'show' : '' }}" id="userMenu">
+                    <ul class="sidebar-submenu">
+                        <li>
+                            <a href="{{ route('admin.pengguna.investor') }}" class="sidebar-submenu-link {{ request()->routeIs('admin.pengguna.investor') ? 'active' : '' }}">
+                                Data Investor
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.pengguna.umkm') }}" class="sidebar-submenu-link {{ request()->routeIs('admin.pengguna.umkm') ? 'active' : '' }}">
+                                Data UMKM
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Billboard</div>
+        <ul class="sidebar-menu-list">
+            <li class="sidebar-menu-item">
+                <a href="#billboardMenu" data-bs-toggle="collapse" role="button"
+                    aria-expanded="{{ $billboardOpen ? 'true' : 'false' }}" aria-controls="billboardMenu"
+                    class="sidebar-menu-link {{ $billboardOpen ? 'active' : '' }}">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Billboard</span>
+                    <i class="bi bi-chevron-down dropdown-caret"></i>
+                </a>
+                <div class="collapse {{ $billboardOpen ? 'show' : '' }}" id="billboardMenu">
+                    <ul class="sidebar-submenu">
+                        <li>
+                            <a href="{{ route('admin.billboard') }}" class="sidebar-submenu-link {{ request()->routeIs('admin.billboard') ? 'active' : '' }}">
+                                Data Billboard
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.kategori') }}" class="sidebar-submenu-link {{ request()->routeIs('admin.kategori*') ? 'active' : '' }}">
+                                Kategori Billboard
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        </ul>
+    </div>
 </div>
 
-<div class="sidebar-scroll">
-    <ul class="nav flex-column gap-1">
-        <li class="nav-item">
-            <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                <i class="bi bi-speedometer2"></i>Dashboard
-            </a>
-        </li>
-
-        <li class="nav-item">
-            <a href="#userMenu" data-bs-toggle="collapse" role="button"
-               aria-expanded="{{ $userOpen ? 'true' : 'false' }}" aria-controls="userMenu"
-               class="nav-link {{ $userOpen ? 'text-primary fw-semibold' : '' }}">
-                <i class="bi bi-people-fill"></i>User
-                <i class="bi bi-chevron-down"></i>
-            </a>
-            <div class="collapse {{ $userOpen ? 'show' : '' }}" id="userMenu">
-                <ul class="nav flex-column sub-menu gap-1 mt-1">
-                    <li>
-                        <a href="{{ route('admin.users.investor') }}" class="nav-link {{ request()->routeIs('admin.users.investor') ? 'active' : '' }}">
-                            <i class="bi bi-cash-coin"></i>Data Investor
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.users.umkm') }}" class="nav-link {{ request()->routeIs('admin.users.umkm') ? 'active' : '' }}">
-                            <i class="bi bi-shop"></i>Data UMKM
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </li>
-
-        <li class="nav-item">
-            <a href="#laporanMenu" data-bs-toggle="collapse" role="button"
-               aria-expanded="{{ $laporanOpen ? 'true' : 'false' }}" aria-controls="laporanMenu"
-               class="nav-link {{ $laporanOpen ? 'text-primary fw-semibold' : '' }}">
-                <i class="bi bi-file-earmark-bar-graph-fill"></i>Laporan
-                <i class="bi bi-chevron-down"></i>
-            </a>
-            <div class="collapse {{ $laporanOpen ? 'show' : '' }}" id="laporanMenu">
-                <ul class="nav flex-column sub-menu gap-1 mt-1">
-                    <li>
-                        <a href="{{ route('admin.reports.investor') }}" class="nav-link {{ request()->routeIs('admin.reports.investor') ? 'active' : '' }}">
-                            <i class="bi bi-file-earmark-text"></i>Laporan Investor
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.reports.umkm') }}" class="nav-link {{ request()->routeIs('admin.reports.umkm') ? 'active' : '' }}">
-                            <i class="bi bi-file-earmark-text"></i>Laporan UMKM
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </li>
-
-        <li class="nav-item">
-            <a href="#billboardMenu" data-bs-toggle="collapse" role="button"
-               aria-expanded="{{ $billboardOpen ? 'true' : 'false' }}" aria-controls="billboardMenu"
-               class="nav-link {{ $billboardOpen ? 'text-primary fw-semibold' : '' }}">
-                <i class="bi bi-grid-1x2-fill"></i>Billboard
-                <i class="bi bi-chevron-down"></i>
-            </a>
-            <div class="collapse {{ $billboardOpen ? 'show' : '' }}" id="billboardMenu">
-                <ul class="nav flex-column sub-menu gap-1 mt-1">
-                    <li>
-                        <a href="{{ route('admin.billboards') }}" class="nav-link {{ request()->routeIs('admin.billboards') ? 'active' : '' }}">
-                            <i class="bi bi-grid-1x2-fill"></i>Data Billboard
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.categories') }}" class="nav-link {{ request()->routeIs('admin.categories*') ? 'active' : '' }}">
-                            <i class="bi bi-tags-fill"></i>Kategori Billboard
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </li>
-
-        <li class="nav-item">
-            <a href="{{ route('admin.cooperations') }}" class="nav-link {{ request()->routeIs('admin.cooperations') ? 'active' : '' }}">
-                <i class="bi bi-handshake-fill"></i>Kerja Sama
-            </a>
-        </li>
-    </ul>
-</div>
-
-<div class="p-3 border-top small text-muted">
-    <i class="bi bi-shield-lock me-1"></i>Admin Binder
+<div class="sidebar-profile">
+    <span class="sidebar-profile-img sidebar-profile-initial">{{ strtoupper(substr($admin->name ?? 'Administrator', 0, 1)) }}</span>
+    <div class="sidebar-profile-info">
+        <div class="sidebar-profile-name">{{ $admin->name ?? 'Administrator' }}</div>
+        <div class="sidebar-profile-email">{{ $admin->email ?? 'admin@email.com' }}</div>
+    </div>
 </div>

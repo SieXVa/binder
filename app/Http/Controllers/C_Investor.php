@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\M_InvestorInterest;
-use App\Models\M_UmkmProfile;
+use App\Models\M_KetertarikanInvestor;
+use App\Models\M_ProfilUmkm;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -15,13 +15,13 @@ class C_Investor extends Controller
 {
     public function connect(Request $request, $umkm_id)
     {
-        $profile = M_UmkmProfile::where('status', 'active')->findOrFail($umkm_id);
+        $profile = M_ProfilUmkm::where('status', 'active')->findOrFail($umkm_id);
 
         if ($profile->owner && $profile->owner->id === Auth::id()) {
             return back()->with('error', 'Anda tidak dapat mengajukan kerja sama dengan bisnis Anda sendiri.');
         }
 
-        $interest = M_InvestorInterest::create([
+        $interest = M_KetertarikanInvestor::create([
             'investor_id' => Auth::id(),
             'umkm_id' => $profile->id,
             'message' => $request->input('message'),
@@ -29,46 +29,46 @@ class C_Investor extends Controller
         ]);
 
         return redirect()
-            ->route('billboard.detail', $profile->id)
+            ->route('billboard.show', $profile->id)
             ->with('success', "Ajukan kerja sama berhasil! Kontak UMKM ({$profile->umkm_name}): {$profile->contact_info}");
     }
 
     public function myInterests()
     {
-        $interests = M_InvestorInterest::with('umkm')
+        $interests = M_KetertarikanInvestor::with('umkm')
             ->where('investor_id', Auth::id())
             ->orderBy('created_at', 'desc')
             ->get();
 
-        return view('investor.V_interests', compact('interests'));
+        return view('investor.V_ketertarikan', compact('interests'));
     }
 
     public function showCooperationForm($id)
     {
-        $interest = M_InvestorInterest::with('umkm')
+        $interest = M_KetertarikanInvestor::with('umkm')
             ->where('investor_id', Auth::id())
             ->where('status', 'on_progress')
             ->find($id);
 
         if (!$interest) {
             return redirect()
-                ->route('investor.interests')
+                ->route('investor.ketertarikan')
                 ->with('error', 'Formulir kerja sama hanya dapat diakses untuk kerja sama berstatus On Progress.');
         }
 
-        return view('investor.V_cooperation_form', compact('interest'));
+        return view('investor.V_formulir_kerja_sama', compact('interest'));
     }
 
     public function submitCooperation(Request $request, $id)
     {
-        $interest = M_InvestorInterest::with('umkm')
+        $interest = M_KetertarikanInvestor::with('umkm')
             ->where('investor_id', Auth::id())
             ->where('status', 'on_progress')
             ->find($id);
 
         if (!$interest) {
             return redirect()
-                ->route('investor.interests')
+                ->route('investor.ketertarikan')
                 ->with('error', 'Kerja sama tidak ditemukan atau status bukan On Progress.');
         }
 
@@ -112,7 +112,7 @@ class C_Investor extends Controller
         }
 
         return redirect()
-            ->route('investor.cooperation.document', $interest->id)
+            ->route('investor.kerja-sama.dokumen', $interest->id)
             ->with('success', 'Kerja sama berhasil diselesaikan. Dokumen perjanjian telah dibuat.');
     }
 
@@ -122,11 +122,11 @@ class C_Investor extends Controller
 
         if (!$interest) {
             return redirect()
-                ->route('investor.interests')
+                ->route('investor.ketertarikan')
                 ->with('error', 'Dokumen hanya tersedia untuk kerja sama yang sudah selesai.');
         }
 
-        return view('investor.V_document', compact('interest'));
+        return view('investor.V_dokumen', compact('interest'));
     }
 
     public function downloadPdf($id)
@@ -135,7 +135,7 @@ class C_Investor extends Controller
 
         if (!$interest) {
             return redirect()
-                ->route('investor.interests')
+                ->route('investor.ketertarikan')
                 ->with('error', 'Dokumen hanya tersedia untuk kerja sama yang sudah selesai.');
         }
 
@@ -146,7 +146,7 @@ class C_Investor extends Controller
             $signatureDataUri = 'data:' . $mime . ';base64,' . base64_encode($contents);
         }
 
-        $pdf = Pdf::loadView('investor.V_document_pdf', compact('interest', 'signatureDataUri'))
+        $pdf = Pdf::loadView('investor.V_dokumen_pdf', compact('interest', 'signatureDataUri'))
             ->setPaper('a4', 'portrait');
 
         $filename = 'Surat-Perjanjian-' . Str::slug($interest->document_number ?: 'Kerja-Sama-' . $interest->id) . '.pdf';
@@ -156,7 +156,7 @@ class C_Investor extends Controller
 
     private function findCompletedInterest($id)
     {
-        return M_InvestorInterest::with(['investor', 'umkm'])
+        return M_KetertarikanInvestor::with(['investor', 'umkm'])
             ->where('investor_id', Auth::id())
             ->where('status', 'completed')
             ->find($id);

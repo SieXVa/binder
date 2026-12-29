@@ -22,7 +22,7 @@ class R_UpdateUmkm extends FormRequest
     {
         return [
             'umkm_name' => ['required', 'string', 'max:255'],
-            'category' => ['required', 'string', Rule::exists('billboard_categories', 'name')],
+            'category' => ['required', 'string', Rule::exists('kategori', 'name')],
             'location' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'contact_info' => ['required', 'string', 'max:255'],

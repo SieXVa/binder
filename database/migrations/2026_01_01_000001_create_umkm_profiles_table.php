@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('umkm_profiles', function (Blueprint $table) {
+        Schema::create('profil_umkm', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->string('umkm_name');
@@ -30,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('umkm_profiles');
+        Schema::dropIfExists('profil_umkm');
     }
 };

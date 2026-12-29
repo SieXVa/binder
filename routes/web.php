@@ -8,8 +8,7 @@ use App\Http\Controllers\C_Umkm;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [C_Billboard::class, 'index'])->name('landing');
-Route::get('/billboard', [C_Billboard::class, 'index'])->name('billboard.index');
-Route::get('/billboard/{id}', [C_Billboard::class, 'detail'])->name('billboard.detail');
+Route::resource('billboard', C_Billboard::class)->only(['index', 'show']);
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [C_Auth::class, 'showLogin'])->name('login');
@@ -22,38 +21,35 @@ Route::post('/logout', [C_Auth::class, 'logout'])->middleware('auth')->name('log
 
 Route::middleware('auth')->group(function () {
     // Modul UMKM
-    Route::middleware('role:umkm')->prefix('umkm')->name('umkm.')->group(function () {
-        Route::get('/dashboard', [C_Umkm::class, 'dashboard'])->name('dashboard');
-        Route::get('/create', [C_Umkm::class, 'create'])->name('create');
-        Route::post('/store', [C_Umkm::class, 'store'])->name('store');
-        Route::get('/edit/{id}', [C_Umkm::class, 'edit'])->name('edit');
-        Route::put('/update/{id}', [C_Umkm::class, 'update'])->name('update');
-        Route::put('/interests/{id}/status', [C_Umkm::class, 'updateInterestStatus'])->name('interest.status');
+    Route::middleware('role:umkm')->group(function () {
+        Route::get('/umkm/dasbor', [C_Umkm::class, 'dashboard'])->name('umkm.dasbor');
+        Route::put('/umkm/ketertarikan/{id}/status', [C_Umkm::class, 'updateInterestStatus'])->name('umkm.ketertarikan.status');
+        Route::resource('umkm', C_Umkm::class)->only(['create', 'store', 'edit', 'update']);
     });
 
     // Modul Investor
     Route::middleware('role:investor')->prefix('investor')->name('investor.')->group(function () {
-        Route::post('/connect/{umkm_id}', [C_Investor::class, 'connect'])->name('connect');
-        Route::get('/interests', [C_Investor::class, 'myInterests'])->name('interests');
-        Route::get('/cooperation/{id}/form', [C_Investor::class, 'showCooperationForm'])->name('cooperation.form');
-        Route::post('/cooperation/{id}/submit', [C_Investor::class, 'submitCooperation'])->name('cooperation.submit');
-        Route::get('/cooperation/{id}/document', [C_Investor::class, 'document'])->name('cooperation.document');
-        Route::get('/cooperation/{id}/document/pdf', [C_Investor::class, 'downloadPdf'])->name('cooperation.pdf');
+        Route::post('/ajukan/{umkm_id}', [C_Investor::class, 'connect'])->name('ajukan');
+        Route::get('/ketertarikan', [C_Investor::class, 'myInterests'])->name('ketertarikan');
+        Route::get('/kerja-sama/{id}/formulir', [C_Investor::class, 'showCooperationForm'])->name('kerja-sama.formulir');
+        Route::post('/kerja-sama/{id}/kirim', [C_Investor::class, 'submitCooperation'])->name('kerja-sama.kirim');
+        Route::get('/kerja-sama/{id}/dokumen', [C_Investor::class, 'document'])->name('kerja-sama.dokumen');
+        Route::get('/kerja-sama/{id}/dokumen/pdf', [C_Investor::class, 'downloadPdf'])->name('kerja-sama.pdf');
     });
 
     // Modul Admin
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::get('/dashboard', [C_Admin::class, 'dashboard'])->name('dashboard');
-        Route::get('/users/investor', [C_Admin::class, 'investorUsers'])->name('users.investor');
-        Route::get('/users/umkm', [C_Admin::class, 'umkmUsers'])->name('users.umkm');
-        Route::get('/billboards', [C_Admin::class, 'billboards'])->name('billboards');
-        Route::get('/categories', [C_Admin::class, 'categories'])->name('categories');
-        Route::post('/categories', [C_Admin::class, 'storeCategory'])->name('categories.store');
-        Route::delete('/categories/{id}', [C_Admin::class, 'deleteCategory'])->name('categories.delete');
-        Route::get('/cooperations', [C_Admin::class, 'cooperations'])->name('cooperations');
-        Route::get('/reports/investor', [C_Admin::class, 'reportInvestor'])->name('reports.investor');
-        Route::get('/reports/umkm', [C_Admin::class, 'reportUmkm'])->name('reports.umkm');
-        Route::delete('/user/{id}', [C_Admin::class, 'deleteUser'])->name('user.delete');
-        Route::delete('/umkm/{id}', [C_Admin::class, 'deleteUmkm'])->name('umkm.delete');
+        Route::get('/dasbor', [C_Admin::class, 'dashboard'])->name('dasbor');
+        Route::get('/pengguna/investor', [C_Admin::class, 'investorUsers'])->name('pengguna.investor');
+        Route::get('/pengguna/umkm', [C_Admin::class, 'umkmUsers'])->name('pengguna.umkm');
+        Route::get('/billboard', [C_Admin::class, 'billboards'])->name('billboard');
+        Route::get('/kategori', [C_Admin::class, 'categories'])->name('kategori');
+        Route::post('/kategori', [C_Admin::class, 'storeCategory'])->name('kategori.store');
+        Route::delete('/kategori/{id}', [C_Admin::class, 'deleteCategory'])->name('kategori.delete');
+        Route::get('/kerja-sama', [C_Admin::class, 'cooperations'])->name('kerja-sama');
+        Route::get('/laporan/investor', [C_Admin::class, 'reportInvestor'])->name('laporan.investor');
+        Route::get('/laporan/umkm', [C_Admin::class, 'reportUmkm'])->name('laporan.umkm');
+        Route::delete('/pengguna/{id}', [C_Admin::class, 'deleteUser'])->name('pengguna.delete');
+        Route::delete('/billboard/{id}', [C_Admin::class, 'deleteUmkm'])->name('billboard.delete');
     });
 });

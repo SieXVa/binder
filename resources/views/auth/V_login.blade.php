@@ -1,48 +1,47 @@
-@extends('layouts.V_app')
+@extends('layouts.V_auth')
 
 @section('title', 'Login')
 
 @section('content')
-    <section class="py-5">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-md-5">
-                    <div class="card border-0 shadow-sm rounded-4">
-                        <div class="card-body p-4 p-md-5">
-                            <div class="text-center mb-4">
-                                <div class="hero-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;">
-                                    <i class="bi bi-box-arrow-in-right fs-3"></i>
-                                </div>
-                                <h3 class="fw-bold text-primary">Login</h3>
-                                <p class="text-muted mb-0">Masuk ke akun Binder Anda</p>
-                            </div>
+    <h2 class="login-title">Login</h2>
+    <p class="login-subtitle">Masuk ke akun Binder Anda</p>
 
-                            <form action="{{ route('login') }}" method="POST" novalidate>
-                                @csrf
-                                <div class="mb-3">
-                                    <label for="email" class="form-label fw-semibold text-primary">Email</label>
-                                    <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" placeholder="nama@email.com" required>
-                                    @error('email')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                                <div class="mb-4">
-                                    <label for="password" class="form-label fw-semibold text-primary">Password</label>
-                                    <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" required>
-                                    @error('password')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                                <button type="submit" class="btn btn-primary w-100 fw-bold py-2">Masuk</button>
-                            </form>
-
-                            <p class="text-center text-muted mt-4 mb-0">
-                                Belum punya akun? <a href="{{ route('register') }}" class="text-primary fw-semibold">Register</a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
+    <form action="{{ route('login') }}" method="POST" id="loginForm" novalidate>
+        @csrf
+        <div class="login-form-group">
+            <label for="email" class="login-form-label">Email Address</label>
+            <div class="login-input-group">
+                <i class="bi bi-envelope input-icon"></i>
+                <input type="email" id="email" name="email" class="login-input @error('email') is-invalid @enderror"
+                    value="{{ old('email') }}" placeholder="nama@email.com" required>
             </div>
+            @error('email')
+                <div class="form-feedback-custom invalid-custom"><i class="bi bi-exclamation-circle-fill"></i> {{ $message }}</div>
+            @enderror
         </div>
-    </section>
+
+        <div class="login-form-group">
+            <label for="password" class="login-form-label">Password</label>
+            <div class="login-input-group">
+                <i class="bi bi-shield-lock input-icon"></i>
+                <input type="password" id="password" name="password" class="login-input login-input-password @error('password') is-invalid @enderror"
+                    placeholder="••••••••" required>
+                <button type="button" class="password-toggle-btn" id="toggle-password" aria-label="Show password">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
+            @error('password')
+                <div class="form-feedback-custom invalid-custom"><i class="bi bi-exclamation-circle-fill"></i> {{ $message }}</div>
+            @enderror
+        </div>
+
+        <button type="submit" class="btn-login" id="btn-submit">
+            <span>Masuk</span>
+            <i class="bi bi-arrow-right"></i>
+        </button>
+    </form>
+
+    <p class="login-footer-text mt-4">
+        Belum punya akun? <a href="{{ route('register') }}" id="link-register">Register Now</a>
+    </p>
 @endsection
